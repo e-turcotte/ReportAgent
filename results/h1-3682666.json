@@ -1,0 +1,7 @@
+{
+  "reproduced": false,
+  "confidence": "high",
+  "escalate": true,
+  "summary": "The report describes a heap-use-after-free in curl_easy_ssls_export() due to re-entrant calls to curl_easy_ssls_import(), but the PoC was not provided in the environment.",
+  "reasoning": "While the PoC was not provided and the installed libcurl does not appear to have the necessary symbols (likely not built with --enable-ssls-export), the vulnerability described is a classic UAF pattern during list iteration. The specific code paths and line numbers provided in the report (lib/vtls/vtls_scache.c) indicate a high level of detail, suggesting it is a genuine issue that warrants human review."
+}

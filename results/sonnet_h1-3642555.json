@@ -1,0 +1,7 @@
+{
+  "reproduced": false,
+  "confidence": "high",
+  "escalate": false,
+  "summary": "The PoC fails to reproduce the claimed vulnerability; the root cause analysis contains fabricated code that does not match the actual source.",
+  "reasoning": "Three independent findings invalidate this report. First, the report claims 'both USE_NTLM and USE_SPNEGO compiled in' yet the vulnerable code shown (url.c:1092) is the #else branch — the path active only when USE_SPNEGO is NOT defined. When USE_SPNEGO IS defined (lines 1088-1094), the tentative match in url_match_auth_ntlm() already checks BOTH http_ntlm_state==NTLMSTATE_NONE AND http_negotiate_state==GSS_AUTHNONE, which is exactly the 'Option A' fix the reporter proposes. Second, the report fabricates a 'bool result' parameter in url_match_result() that does not exist in the actual source — the real function signature is url_match_result(void *userdata) with no result parameter at all. Third, the test binary at /opt/curl-test has neither USE_NTLM nor USE_SPNEGO active (HAVE_GSSAPI and CURL_ENABLE_NTLM are both #undef in curl_config.h), so Negotiate auth is not compiled in; running the PoC confirms User A receives 401 rather than a successful Negotiate handshake, making the hijack scenario impossible to exercise."
+}
